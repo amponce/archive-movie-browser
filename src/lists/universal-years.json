@@ -5,80 +5,83 @@
   "curator": "the station",
   "generated": {
     "rule": "Horror 1930s–1940s",
-    "week": 202647
+    "week": 202649
   },
   "films": [
     {
-      "id": "blackfriday1940boriskarloff"
-    },
-    {
-      "id": "bw5558885"
-    },
-    {
-      "id": "tower.-of.-london.-1939"
-    },
-    {
-      "id": "isle-of-the-dead-1954"
-    },
-    {
-      "id": "FogIsland720p1945"
-    },
-    {
-      "id": "Bluebeard"
-    },
-    {
-      "id": "sweeney.todd"
-    },
-    {
-      "id": "TheHumanMonster720p1939"
-    },
-    {
-      "id": "house-of-dracula"
-    },
-    {
-      "id": "TheFaceAtTheWindow"
-    },
-    {
-      "id": "the-mummys-hand"
+      "id": "SvengaliJohnBarrymoreBKCap1931"
     },
     {
       "id": "TheDrumsofJeopardy"
     },
     {
-      "id": "the.-man.-with.-nine.-lives.-1940"
+      "id": "Bluebeard"
+    },
+    {
+      "id": "the-mummys-hand"
     },
     {
       "id": "mad-love-leg-pt"
     },
     {
-      "id": "supernatural_202108"
-    },
-    {
-      "id": "invisible-man-1933"
-    },
-    {
-      "id": "tss32236"
-    },
-    {
-      "id": "TheMostDangerousGame"
-    },
-    {
-      "id": "the-invisible-man-returns-1940_202105"
-    },
-    {
-      "id": "DarkMirrorCrime505"
-    },
-    {
-      "id": "before.-i.-hang.-1940"
+      "id": "OneFrightenedNight"
     },
     {
       "id": "the-wolf-man-1941_202106"
     },
     {
-      "id": "the-hound-of-the-baskervilles_20210718"
+      "id": "house-of-dracula"
+    },
+    {
+      "id": "TheAmazingMr.X1948Avi"
     },
     {
       "id": "island.-of.-lost.-souls.-1932"
+    },
+    {
+      "id": "bw5558885"
+    },
+    {
+      "id": "VictorHalperinsWhiteZombie1932"
+    },
+    {
+      "id": "murder-in-the-blue-room-1944-5-star-classic-mys-com-rom"
+    },
+    {
+      "id": "TheMostDangerousGame"
+    },
+    {
+      "id": "The.Ghost.Walks"
+    },
+    {
+      "id": "before.-i.-hang.-1940"
+    },
+    {
+      "id": "Man_with_Two_Lives_1942"
+    },
+    {
+      "id": "CUSA19870321"
+    },
+    {
+      "id": "invisible-agent_202106"
+    },
+    {
+      "id": "the-invisible-mans-revenge"
+    },
+    {
+      "id": "the.-uninvited.-1944_202512"
+    },
+    {
+      "id": "the.-black.-cat.-1934"
+    },
+    {
+      "id": "DarkMirrorCrime505"
+    },
+    {
+      "id": "draculas-daughter-colorized-1936-720p"
+    },
+    {
+      "id": "TheHumanMonster720p1939"
     },
     {
       "id": "abbott-and-costello-meet-frankenstein"
@@ -90,19 +93,16 @@
       "id": "frankenstein-1931-colorized"
     },
     {
-      "id": "the.-uninvited.-1944_202512"
+      "id": "dead-of-night_20210519"
     },
     {
-      "id": "Face_in_the_Fog_1936"
+      "id": "the-invisible-woman-1940_202105"
     },
     {
-      "id": "TheLeopardMan1943"
+      "id": "dr.-cyclops"
     },
     {
-      "id": "king-kong-1933-espanol_202401"
-    },
-    {
-      "id": "invisible-agent_202106"
+      "id": "invisible-man-1933"
     }
   ]
 }

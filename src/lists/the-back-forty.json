@@ -5,104 +5,104 @@
   "curator": "the station",
   "generated": {
     "rule": "Western 1930s–1970s",
-    "week": 202647
+    "week": 202649
   },
   "films": [
     {
-      "id": "HandsAcrosstheBorder"
+      "id": "range_warfare"
     },
     {
-      "id": "northwest_trail"
-    },
-    {
-      "id": "BellStarrStory"
-    },
-    {
-      "id": "day-of-anger-1967-fll"
-    },
-    {
-      "id": "TheNevadan"
-    },
-    {
-      "id": "loaded_pistols"
-    },
-    {
-      "id": "WheretheBuffaloRoam"
-    },
-    {
-      "id": "BoothillBrigade"
+      "id": "ambush_valley"
     },
     {
       "id": "1944FrontierOutlaws"
     },
     {
-      "id": "BlazingFrontier"
+      "id": "TheYellowRoseofTexas"
     },
     {
-      "id": "Utah_"
+      "id": "fugitive_valley"
     },
     {
-      "id": "phantom_cowboy"
+      "id": "man-from-music-mountain-1938"
     },
     {
-      "id": "RadioRanch"
+      "id": "the_silver_trail"
     },
     {
-      "id": "horizons-west-1952-color-western"
+      "id": "the-outcasts-of-poker-flat-1952"
     },
     {
-      "id": "BattleofGreed"
+      "id": "MyOutlawBrother"
     },
     {
-      "id": "the.-price.of.-power.-1969"
+      "id": "gunfighter-1950"
     },
     {
-      "id": "Heldorado"
+      "id": "Billy_the_Kid_-_Trapped"
     },
     {
-      "id": "DangerValley"
-    },
-    {
-      "id": "CowboyAndTheSenorita"
-    },
-    {
-      "id": "Mclintock.avi"
-    },
-    {
-      "id": "doc-1971"
-    },
-    {
-      "id": "sunset_range"
-    },
-    {
-      "id": "LawoftheWest"
-    },
-    {
-      "id": "stagecoach-colorized"
-    },
-    {
-      "id": "Hurricane_at_Pilgrim_Hill"
-    },
-    {
-      "id": "hc5558711"
+      "id": "TheBoldCaballero"
     },
     {
       "id": "haunted_ranch"
     },
     {
-      "id": "calvary"
+      "id": "outlaws_of_boulder_pass"
     },
     {
-      "id": "KidCarson"
+      "id": "BulldogCourage1935yurip"
     },
     {
-      "id": "FuzzySattlesDown"
+      "id": "RamsbottomRidesAgain"
     },
     {
-      "id": "SpringtimeInTheRockies"
+      "id": "TheLawRidesAgain"
     },
     {
-      "id": "border_patrolman"
+      "id": "Wildcat_Trooper"
+    },
+    {
+      "id": "TheTriggerTrio"
+    },
+    {
+      "id": "HittintheTrail"
+    },
+    {
+      "id": "DeathRidesTheRange"
+    },
+    {
+      "id": "HiddenGold4090"
+    },
+    {
+      "id": "rot994543511"
+    },
+    {
+      "id": "prairie_pals"
+    },
+    {
+      "id": "SanFernandoValley441985"
+    },
+    {
+      "id": "sunset_range"
+    },
+    {
+      "id": "trail_riders_mov"
+    },
+    {
+      "id": "HighLonesome"
+    },
+    {
+      "id": "HomeinOklahoma"
+    },
+    {
+      "id": "CattleStampede"
+    },
+    {
+      "id": "DriftFence"
+    },
+    {
+      "id": "Rage_at_Dawn_movie"
     }
   ]
 }
