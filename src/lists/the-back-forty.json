@@ -5,104 +5,104 @@
   "curator": "the station",
   "generated": {
     "rule": "Western 1930s–1970s",
-    "week": 202647
+    "week": 202650
   },
   "films": [
     {
-      "id": "HandsAcrosstheBorder"
+      "id": "little-big-man-1970_202511"
     },
     {
-      "id": "northwest_trail"
+      "id": "Sheriff_of_Tombstone"
+    },
+    {
+      "id": "TheBigTrees"
+    },
+    {
+      "id": "LuckyTerror"
+    },
+    {
+      "id": "TheLawRidesAgain"
+    },
+    {
+      "id": "SanFernandoValley441985"
+    },
+    {
+      "id": "Rawhide_"
+    },
+    {
+      "id": "BigBoyRidesAgain"
     },
     {
       "id": "BellStarrStory"
     },
     {
-      "id": "day-of-anger-1967-fll"
+      "id": "Billy_the_Kid_Wanted_1941"
     },
     {
-      "id": "TheNevadan"
+      "id": "blazing-across-the-pecos-1948"
     },
     {
-      "id": "loaded_pistols"
+      "id": "TexasBuddies1932"
     },
     {
-      "id": "WheretheBuffaloRoam"
+      "id": "AngelAndTheBadManVideoQualityUpgrade"
     },
     {
-      "id": "BoothillBrigade"
+      "id": "code_of_the_cactus"
     },
     {
-      "id": "1944FrontierOutlaws"
+      "id": "underground_rustlers_ipod"
+    },
+    {
+      "id": "ItCanBeDoneAmigo"
+    },
+    {
+      "id": "BulldogCourage1935yurip"
+    },
+    {
+      "id": "CarsonCityKid"
     },
     {
       "id": "BlazingFrontier"
     },
     {
-      "id": "Utah_"
+      "id": "range_warfare"
     },
     {
-      "id": "phantom_cowboy"
+      "id": "InOldSantaFe"
     },
     {
-      "id": "RadioRanch"
+      "id": "TheBigSombrero"
     },
     {
-      "id": "horizons-west-1952-color-western"
-    },
-    {
-      "id": "BattleofGreed"
-    },
-    {
-      "id": "the.-price.of.-power.-1969"
-    },
-    {
-      "id": "Heldorado"
-    },
-    {
-      "id": "DangerValley"
-    },
-    {
-      "id": "CowboyAndTheSenorita"
-    },
-    {
-      "id": "Mclintock.avi"
-    },
-    {
-      "id": "doc-1971"
-    },
-    {
-      "id": "sunset_range"
-    },
-    {
-      "id": "LawoftheWest"
-    },
-    {
-      "id": "stagecoach-colorized"
-    },
-    {
-      "id": "Hurricane_at_Pilgrim_Hill"
-    },
-    {
-      "id": "hc5558711"
-    },
-    {
-      "id": "haunted_ranch"
-    },
-    {
-      "id": "calvary"
-    },
-    {
-      "id": "KidCarson"
-    },
-    {
-      "id": "FuzzySattlesDown"
-    },
-    {
-      "id": "SpringtimeInTheRockies"
+      "id": "my_pal_trigger"
     },
     {
       "id": "border_patrolman"
+    },
+    {
+      "id": "the_silver_trail"
+    },
+    {
+      "id": "LandofHuntedMen"
+    },
+    {
+      "id": "BrandedaCoward"
+    },
+    {
+      "id": "DesertGold"
+    },
+    {
+      "id": "border_patrol"
+    },
+    {
+      "id": "YoungLand"
+    },
+    {
+      "id": "1944FrontierOutlaws"
+    },
+    {
+      "id": "TheMysteriousRider"
     }
   ]
 }

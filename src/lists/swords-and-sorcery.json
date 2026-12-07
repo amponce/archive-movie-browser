@@ -5,12 +5,9 @@
   "curator": "the station",
   "generated": {
     "rule": "Fantasy 1980s–1980s",
-    "week": 202647
+    "week": 202650
   },
   "films": [
-    {
-      "id": "the-worst-witch-1986_202304"
-    },
     {
       "id": "the-monster-squad-1987_202509"
     },
@@ -18,16 +15,13 @@
       "id": "adi-vasfiye_movie"
     },
     {
-      "id": "warlock-1989"
-    },
-    {
       "id": "aaahh-belinda_movie"
     },
     {
-      "id": "creepshow-2-1983"
+      "id": "gate_20221003"
     },
     {
-      "id": "ninja.-iii.-the.-domination.-1984.1080p.-blu-ray.-h-264.-aac-rarbg"
+      "id": "the-seventh-curse"
     },
     {
       "id": "quest-for-fire-1981"
@@ -36,10 +30,19 @@
       "id": "big-trouble-little-china"
     },
     {
-      "id": "the-seventh-curse"
+      "id": "ninja.-iii.-the.-domination.-1984.1080p.-blu-ray.-h-264.-aac-rarbg"
     },
     {
-      "id": "gate_20221003"
+      "id": "warlock-1989"
+    },
+    {
+      "id": "303748221688_202503"
+    },
+    {
+      "id": "creepshow-2-1983"
+    },
+    {
+      "id": "the-worst-witch-1986_202304"
     }
   ]
 }
