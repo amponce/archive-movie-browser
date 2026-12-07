@@ -5,62 +5,56 @@
   "curator": "the station",
   "generated": {
     "rule": "Sci-Fi 1950s–1950s",
-    "week": 202647
+    "week": 202650
   },
   "films": [
     {
-      "id": "CALTIKITheImmortalMonster1960"
-    },
-    {
-      "id": "curse-of-the-faceless-man-colorized-movie-720p-hd"
-    },
-    {
-      "id": "FriendWithoutAFace104"
-    },
-    {
-      "id": "the.-blob.-1958"
-    },
-    {
-      "id": "quatermass-2"
-    },
-    {
-      "id": "the-revenge-of-frankenstein"
-    },
-    {
-      "id": "the-land-unknown"
-    },
-    {
-      "id": "TheMonsterofPiedrasBlancas1959"
-    },
-    {
-      "id": "day-the-earth-stood-still-1951"
-    },
-    {
-      "id": "20-million-miles-to-earth"
-    },
-    {
-      "id": "it-came-from-beneath-the-sea"
-    },
-    {
-      "id": "the-tingler-1959_202510"
+      "id": "earth-vs-the-flying-saucers-1956_202507"
     },
     {
       "id": "when-worlds-collide"
     },
     {
-      "id": "kronos-1957-colorized"
+      "id": "TheMonsterofPiedrasBlancas1959"
     },
     {
-      "id": "earth-vs-the-flying-saucers-1956_202507"
+      "id": "invasion-of-the-body-snatchers-1956-colorized"
+    },
+    {
+      "id": "day-the-earth-stood-still-1951"
+    },
+    {
+      "id": "it-the-terror-from-beyond-space-colorized"
+    },
+    {
+      "id": "quatermass-2"
+    },
+    {
+      "id": "TheMonolithMonsters1957"
+    },
+    {
+      "id": "how-to-make-a-monster-1958"
     },
     {
       "id": "tarantula-1955-colorized"
     },
     {
-      "id": "battle-in-outer-space-1959_202505"
+      "id": "the.-fly.-1958"
     },
     {
-      "id": "target-earth-1954-colorized"
+      "id": "CALTIKITheImmortalMonster1960"
+    },
+    {
+      "id": "the.-blob.-1958"
+    },
+    {
+      "id": "abbott-and-costello-meet-the-invisible-man"
+    },
+    {
+      "id": "monster-on-campus"
+    },
+    {
+      "id": "x-the-unknown-1956-colorized"
     },
     {
       "id": "the-man-in-the-white-suit_202105"
@@ -69,40 +63,46 @@
       "id": "the-quatermass-xperiment"
     },
     {
-      "id": "monster-on-campus"
-    },
-    {
-      "id": "how-to-make-a-monster-1958"
-    },
-    {
-      "id": "invasion-of-the-body-snatchers-1956-colorized"
-    },
-    {
-      "id": "donovans-brain-1953"
-    },
-    {
-      "id": "the-curse-of-frankenstein-1957_202406"
-    },
-    {
-      "id": "i-married-a-monster"
-    },
-    {
-      "id": "The_Atomic_Man_1955"
-    },
-    {
       "id": "CUSA19851031"
+    },
+    {
+      "id": "kronos-1957-colorized"
+    },
+    {
+      "id": "monster-that-challenged-the-world-1957-colorized"
+    },
+    {
+      "id": "battle-in-outer-space-1959_202505"
+    },
+    {
+      "id": "target-earth-1954-colorized"
+    },
+    {
+      "id": "it-came-from-beneath-the-sea"
     },
     {
       "id": "the.angry.red.planet.1959"
     },
     {
-      "id": "the.-fly.-1958"
+      "id": "donovans-brain-1953"
     },
     {
       "id": "not-of-this-earth-1957"
     },
     {
-      "id": "monster-that-challenged-the-world-1957-colorized"
+      "id": "The_Atomic_Man_1955"
+    },
+    {
+      "id": "20-000-leagues-under-the-sea-1954_20251111"
+    },
+    {
+      "id": "the-curse-of-frankenstein-1957_202406"
+    },
+    {
+      "id": "the-revenge-of-frankenstein"
+    },
+    {
+      "id": "FriendWithoutAFace104"
     }
   ]
 }
