@@ -5,11 +5,35 @@
   "curator": "the station",
   "generated": {
     "rule": "Sci-Fi 1960s–1990s",
-    "week": 202647
+    "week": 202651
   },
   "films": [
     {
-      "id": "the-return-of-the-living-dead-vhs-rip.-original-theatrical-audio"
+      "id": "faceofterror"
+    },
+    {
+      "id": "MonsterFromAPrehistoricPlanet"
+    },
+    {
+      "id": "LadyFrankensteinUltimix"
+    },
+    {
+      "id": "mysterious-castle-in-the-carpathians-the-1981"
+    },
+    {
+      "id": "phantasm-ii-1988-1080p"
+    },
+    {
+      "id": "invasion.of.astro.monster.1965"
+    },
+    {
+      "id": "flatliners-1990"
+    },
+    {
+      "id": "ABoyAndHisDog1975FullHD"
+    },
+    {
+      "id": "el-santo-vs-la-invasion-de-los-marcianos-1967-pelicula-completa"
     },
     {
       "id": "DestroyAllPlanets1968"
@@ -18,91 +42,67 @@
       "id": "deadly-eyes-1982_202507"
     },
     {
-      "id": "BCLJFrankensteinMustBeDestroyed"
+      "id": "the-toxic-avenger-1986-pal-vhs"
     },
     {
-      "id": "BaytekinFezadaCarpinsanlarflashGordonsBattleInSpace"
+      "id": "Night.Of.The.Living.Dead_1080p"
     },
     {
-      "id": "flatliners-1990"
+      "id": "killer-sex-queens-from-cyberspace-1998-lorissa-mc-comas-danni-ashe-glori-anne-gi"
     },
     {
-      "id": "PurpleDeathFromOuterSpace"
-    },
-    {
-      "id": "o-enigma-de-outro-mundo-1982-blu-ray-1080p"
-    },
-    {
-      "id": "tales-that-witness-madness-1973"
-    },
-    {
-      "id": "dawn-of-the-dead-1978_202512"
-    },
-    {
-      "id": "bad-taste-1987-full-movie"
-    },
-    {
-      "id": "village-of-the-damned-1960-colorized-movie-576p-sd"
-    },
-    {
-      "id": "death-powder-1986"
-    },
-    {
-      "id": "goke-body-snatcher-from-hell"
-    },
-    {
-      "id": "hombre-mirando-al-sudeste-1986_202410"
-    },
-    {
-      "id": "mysterious-castle-in-the-carpathians-the-1981"
-    },
-    {
-      "id": "SoundOfHorror1964"
-    },
-    {
-      "id": "killer-klowns-from-outer-space-1988-1080p-blu-ray-x-264-aac-ozlem"
-    },
-    {
-      "id": "shivers-1975_202506"
-    },
-    {
-      "id": "faceofterror"
-    },
-    {
-      "id": "invasion.of.astro.monster.1965"
-    },
-    {
-      "id": "y-2-mate.is-santo-vs.-la-hija-de-frankestein-1971-ex-yz-tw-4t-qru-720p-1642274373490"
-    },
-    {
-      "id": "terror-vision_202406"
+      "id": "eraserhead-1977"
     },
     {
       "id": "deep-star-six-1989-pal-vhs"
     },
     {
-      "id": "CozzillaRestoredGenoCuddy"
+      "id": "frankenstein-created-woman"
     },
     {
-      "id": "el-santo-vs-la-invasion-de-los-marcianos-1967-pelicula-completa"
+      "id": "the-evil-of-frankenstein"
     },
     {
-      "id": "unearthly-stranger"
+      "id": "chopping-mall-1986_202408"
     },
     {
-      "id": "lastmanonearth-1964"
+      "id": "from-beyond-1986-blu-ray"
     },
     {
-      "id": "Morning-patrol-movie"
+      "id": "TheDayOfTheTriffids"
     },
     {
-      "id": "planeta.bur.-1961"
+      "id": "terror-vision_202406"
     },
     {
-      "id": "MonsterFromAPrehistoricPlanet"
+      "id": "bad-taste-1987-full-movie"
     },
     {
-      "id": "re-animator-1985_202508"
+      "id": "PurpleDeathFromOuterSpace"
+    },
+    {
+      "id": "KingdomOfSpiders"
+    },
+    {
+      "id": "beyond-the-time-barrier-1960"
+    },
+    {
+      "id": "TheDayTheEarthCaughtFire1961"
+    },
+    {
+      "id": "strange-behavior-1981_202503"
+    },
+    {
+      "id": "village-of-the-damned-1960-colorized-movie-576p-sd"
+    },
+    {
+      "id": "hombre-mirando-al-sudeste-1986_202410"
+    },
+    {
+      "id": "mill-of-the-stone-women-1960_202406"
+    },
+    {
+      "id": "BCLJFrankensteinMustBeDestroyed"
     }
   ]
 }
