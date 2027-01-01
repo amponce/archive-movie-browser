@@ -28,13 +28,15 @@ Live at **[orphanedfilms.com](https://www.orphanedfilms.com)**. [![films identif
 
 ## Feeds
 
-The television schedule is public, in three shapes, all computed from the same clock:
+The television schedule is public, in several shapes, all computed from the same clock:
 
 | URL | What it is |
 |---|---|
 | `/api/tv` | JSON: every channel, its lineup, what is on now (with the offset in seconds), and the next six hours |
 | `/api/tv/playlist.m3u` | Extended M3U: each channel's lineup in order, with lengths, `tvg-id`, `tvg-chno`, `group-title`, posters as logos, and direct Archive.org streams |
-| `/api/tv/guide.xml` | XMLTV for the next 24 hours |
+| `/api/tv/channels.m3u` | Extended M3U for IPTV apps: one entry per channel, each pointing at `/api/tv/live/<channel-id>`, so choosing it plays what is on that channel now |
+| `/api/tv/guide.xml` | XMLTV for the next three days, with a description and genre for every film, starting six hours back so players show no gap |
+| `/api/tv/live/<channel-id>` | A redirect to the film on that channel now |
 
 Point VLC, Kodi, TiviMate or [StreamVault](https://github.com/amponce/streamvault) at the M3U and the guide. A player that reads `now.offset` from the JSON and seeks to it is tuning into a live channel that exists nowhere else.
 
@@ -73,24 +75,29 @@ React 19, Vite, Tailwind. No router, no state library, no UI kit. A Cloudflare W
 ```
 tailwind.config.js        tokens: ink, bone, signal, line; Big Shoulders Display, IBM Plex
 src/index.css             shapes: .btn-*, .pill, .control, .field, .film-frame, .display, .eyebrow, .label
-src/ui/                   primitives: Button, Section, FilmCard, SearchField
+src/ui/                   primitives: Button, Section, FilmCard, SearchField, ContactEmail, PopOut
 src/layout/               SiteHeader, SiteFooter, on every page
-src/pages/                Home, Tv, Lists, Mcp, Stats
+src/pages/                Home, Tv, Iptv, Lists, Channel, Collection, FromArchive, ArchiveList, ArchiveProfile,
+                          Mcp, Community, Feedback, Profile, Stats, Halloween, Takedown
 src/components/home/      one file per front-page section
 src/components/browse/    FilterBar, GenrePills, FilmGrid; ArchiveMovieBrowser composes them
 src/components/film/      FilmTopBar, FilmPoster, FilmDetails, NowPlaying, RelatedShelf; MovieDetailPage composes them
 src/components/           FilmPlayer, SearchBox, MovieCard, TitleCover, SettingsModal, McpBanner
 src/hooks/                useBrowseFilters (the filters, in the URL), useFilms, useFilmDialog, useFilmDetails,
-                          useRelated, useMyChannel, usePosterIndex, useRow, useViewMode
+                          useRelated, useMyChannel, usePosterIndex, useRow, useViewMode, useProfile,
+                          useSavedChannels, useSubtitles, useTvSource, useWatchReport
 src/services/             pure logic, tested: archive (queries), posterIndex, programme, rows, schedule,
                           playback, suggest, urlFilters, lists, myChannel, coverDesign
-src/programme/            featured.json, the hand-picked films of the day
+src/programme/            featured.json (the hand-picked films of the day), shelves.json (what the front page
+                          leads with, by day and hour), channels.json (the channel lineup and numbering)
 src/lists/                the lists, one JSON each; generated stations say so in the file
 public/poster-index.json  the index, decided by Jev: upload -> film, year, rating, confidence, genres, length
 public/tv-lineups.json    upload -> playable stream and length, for the channels
-api/                      event (usage counts), stats, mcp, tv
+api/                      archive-list, community, event (usage counts), halloween, mcp, sitemap, stats,
+                          subtitles, tmdb, tv; shared helpers in `_*.js`
 mcp/                      the MCP server, stdio and hosted
-scripts/                  build-poster-index, build-stations, build-tv-lineups, contributors
+scripts/                  build-poster-index, build-collections, build-stations, build-tv-lineups, contributors,
+                          measure, and the backfill-* runs (critics, favourites, film-facts, upload-length)
 ```
 
 Three rules keep it that way. Tokens define, shapes and primitives style, pages compose: a visual change is a one-file change, and a long `className` in a page belongs in a primitive. Logic lives in `src/services` with no React and no DOM, so it is tested with `node --test` and reused by the MCP server and the functions. A deliberate shortcut carries a `ponytail:` comment naming its ceiling and what replaces it.

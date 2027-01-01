@@ -2,7 +2,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI assistant find and watch public-domain films on the Internet Archive. Ask Claude "find me a noir under 70 minutes" and get real films with links that play.
 
-It reuses the web app's Archive.org logic (`../src/services`), so it searches every collection at once, collapses re-uploads of the same film, and knows which messy upload (`H 2 House On Haunted Hill ( 1959) Classic...`) is which real film, thanks to the [poster index](../README.md#poster-index). No API keys needed.
+It reuses the web app's Archive.org logic (`../src/services`), so it searches every collection at once, collapses re-uploads of the same film, and knows which messy upload (`H 2 House On Haunted Hill ( 1959) Classic...`) is which real film, thanks to the [poster index](../README.md#how-films-get-identified). No API keys needed.
 
 ## Tools
 
