@@ -315,3 +315,62 @@ test('a 429 lookup is retried once after a wait, and a second 429 is not cached'
   assert.deepEqual(await settle(details), { credits: { cast: [], crew: [] } });
   assert.equal(fetchMock.mock.callCount(), 6);
 });
+
+test('hosted-movie and episode uploads match the film, not the show name or a later remake', async t => {
+  const { service } = await makeService(t);
+  let now = Date.now();
+  t.mock.method(Date, 'now', () => { now += 100; return now; });
+  const catalog = {
+    'fright night': [
+      { id: 1, title: 'Fright Night', release_date: '2016-01-01', poster_path: '/fn16.jpg' },
+      { id: 5, title: 'Fright Night', release_date: '1985-01-01', poster_path: '/fn85.jpg' },
+      { id: 6, title: 'Fright Night', release_date: '1947-01-01', poster_path: '/fn47.jpg' }, // older than the film shown
+    ],
+    'house on haunted hill': [
+      { id: 2, title: 'House On Haunted Hill', release_date: '2024-01-01', poster_path: '/h24.jpg' },
+      { id: 3, title: 'House on Haunted Hill', release_date: '1999-01-01', poster_path: '/h99.jpg' },
+      { id: 4, title: 'House on Haunted Hill', release_date: '1959-01-01', poster_path: '/h59.jpg' },
+    ],
+    'the mysterious rider': [
+      { id: 10, title: 'The Mysterious Rider', release_date: '1921-01-01', poster_path: '/r21.jpg' },
+      { id: 11, title: 'The Mysterious Rider', release_date: '1927-01-01', poster_path: '/r27.jpg' },
+      { id: 12, title: 'The Mysterious Rider', release_date: '1933-01-01', poster_path: '/r33.jpg' },
+      { id: 13, title: 'The Mysterious Rider', release_date: '1938-01-01', poster_path: '/r38.jpg' },
+      { id: 14, title: 'The Mysterious Rider', release_date: '1942-01-01', poster_path: '/r42.jpg' },
+    ],
+    'nosferatu a symphony of horror': [
+      { id: 20, title: 'Nosferatu: A Symphony of Horror', release_date: '1922-01-01', poster_path: '/n22.jpg' },
+      { id: 21, title: 'Nosferatu: A Symphony of Horror', release_date: '2023-01-01', poster_path: '/n23.jpg' },
+    ],
+    'quatermass and the pit': [{ id: 30, title: 'Quatermass and the Pit', release_date: '1967-01-01', poster_path: '/q67.jpg' }],
+    'framed': [{ id: 31, title: 'Framed', release_date: '1975-01-01', poster_path: '/f75.jpg' }],
+    'the intruder': [
+      { id: 40, title: 'The Intruder', release_date: '1933-01-01', poster_path: '/i33.jpg' },
+      { id: 41, title: 'The Intruder', release_date: '1962-01-01', poster_path: '/i62.jpg' },
+    ],
+  };
+  t.mock.method(globalThis, 'fetch', async url => {
+    const query = new URL(url, 'https://example.test').searchParams.get('query');
+    return { ok: true, json: async () => ({ results: catalog[query] || [] }) };
+  });
+
+  const cases = [
+    ['Fright Night: House on Haunted Hill (2016)', 2016, 'House on Haunted Hill (1959)'],
+    ['Fright Night: House on Haunted Hill', 2016, 'House on Haunted Hill (1959)'],
+    ['Terror TV - Episode 202 - House on Haunted Hill (2017)', 2017, 'House on Haunted Hill (1959)'],
+    ['Tales of Terror Episode 13: House On Haunted Hill (2024)', 2024, 'House on Haunted Hill (1959)'],
+    ['The Mysterious Rider AKA Mark of the Avenger (1938)', 1938, 'The Mysterious Rider (1938)'],
+    ['Nosferatu: A Symphony of Horror (2023)', 2023, 'Nosferatu: A Symphony of Horror (2023)'],
+    // A TV episode is not the later film that shares its name
+    ['Quatermass and the Pit - Episode 3', 1958, null],
+    ['The Lawless Years - Episode 12 - Framed (1959)', 1959, null],
+    // The year next to the film's name is the film's, whatever follows the colon
+    ['The Intruder 1962: William Shatner [1:23:06] 720p Blu Ray', 1962, 'The Intruder (1962)'],
+  ];
+  const actual = [];
+  for (const [title, year] of cases) {
+    const match = await service.searchMovie(title, year);
+    actual.push(match && `${match.title} (${match.releaseDate.slice(0, 4)})`);
+  }
+  assert.deepEqual(actual, cases.map(([, , expected]) => expected));
+});

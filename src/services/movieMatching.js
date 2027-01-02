@@ -5,13 +5,32 @@ const SUBTITLE_NOISE = /\b(eng(lish)?\s+(hard\s*)?sub(s|titles?)?|hard\s*subs?|l
 const SEPARATOR = /\s+-\s+|:\s+|\s+\|\s+|\s+aka\s+/i;
 // One-word notes that are also film titles on TMDB ("Unrated", "Trailer")
 const GENERIC = /^(unrated|trailer|version|episode|complete|original|classic|movie|film|part|silent)$/i;
+// "Episode 3" on its own names no film either, though TMDB has films called that
+const EPISODE_LABEL = /^(episode|ep|season)\s+\w+$/i;
 // Upload catalogue IDs, not numeric film titles. A bare number without its
 // own separator only counts before an ALL-CAPS series label and separator.
 // A bare number followed by a colon is left alone: that is how real titles are
 // written ("2001: A Space Odyssey"), while catalogue numbers use " - " or ".".
 const CATALOGUE_PREFIX = /^(?:0\d+\.\s+|[A-Z]\s+\d+\s+|[A-Z]+\d+(?:\s*(?:-|:|\|)\s*|\s+)|\d+\s*(?:-|\|)\s*|\d+\s+(?=[A-Z][A-Z\s]+\s-\s))/;
+// Hosted-movie and episode uploads carry the episode's air or upload year, not the film's.
+const EPISODE_MARKER = /\b(?:episode|presents|theat(?:re|er)|ep\.?\s*\d+|season\s+\d+|s\d+\s*e\d+)\b|\bep\.?\s*(?:-|:|\|)/i;
 
 const releaseYear = movie => Number(movie.release_date?.slice(0, 4)) || null;
+
+// True when a title looks like a hosted-movie or episode upload whose year belongs to the
+// episode rather than the film inside it. Numeric-prefix titles like "2001: A Space Odyssey"
+// stay reliable, and so does a year written next to the film's name before or right after the
+// colon ("The Intruder 1962: William Shatner", "The Stranger: 1946 Film-Noir").
+export function hasUnreliableYear(title) {
+  const raw = String(title || '').replace(/_/g, ' ').trim();
+  if (EPISODE_MARKER.test(raw)) return true;
+  // Bracketed notes go, but a year inside one keeps its place in the title
+  const base = raw.replace(CATALOGUE_PREFIX, '')
+    .replace(/[([]([^)\]]*)[)\]]/g, (_, note) => ` ${note.match(FILM_YEAR)?.[0] ?? ''} `).trim();
+  const [, before, after] = base.match(/^(.*?):\s+(.*)$/) || [];
+  if (!before || /^\d+$/.test(before)) return false;
+  return before.search(FILM_YEAR) === -1 && after.search(FILM_YEAR) !== 0;
+}
 
 // The year written in a title is the film's; Archive.org's year field is often the upload year.
 export function filmYearFromTitle(title) {
@@ -54,7 +73,8 @@ export function titleCandidates(title) {
   alternates.forEach(guess);
   const parts = base.split(SEPARATOR);
   if (parts.length > 1) parts.forEach(guess);
-  return candidates;
+  // Dropped last, so a label still uses up a guess and no extra part of a long title is searched
+  return candidates.filter(c => !c.strict || !EPISODE_LABEL.test(c.query));
 }
 
 // Queries for building a candidate list offline, where recall matters more than request count.
@@ -87,17 +107,22 @@ export function candidateQueries(title, limit = 12) {
 // Among films that all matched, the one closest to the known year; the oldest when it is unknown,
 // because this archive is mostly classics and TMDB lists remakes first. Archive.org years run
 // late (re-release, VHS date) but a film cannot be newer than its upload claims, so later
-// releases are rejected rather than shown as a wrong poster.
-function closest(movies, year) {
+// releases are rejected rather than shown as a wrong poster. With `oldest`, the year is an
+// episode's: it still rules out later films, but says nothing about which earlier one it is.
+function closest(movies, year, oldest = false) {
   const eligible = year ? movies.filter(movie => (releaseYear(movie) ?? 0) <= year + 1) : movies;
   if (!eligible.length) return null;
-  const distance = movie => (year ? Math.abs((releaseYear(movie) ?? 9999) - year) : releaseYear(movie) ?? 9999);
+  const distance = movie => (year && !oldest ? Math.abs((releaseYear(movie) ?? 9999) - year) : releaseYear(movie) ?? 9999);
   return eligible.reduce((best, movie) => (distance(movie) < distance(best) ? movie : best));
 }
 
-// Pick between the matches of several strict guesses ("Fright Night" vs "House on Haunted Hill")
-export function bestStrictMatch(matches, year = null) {
-  return closest(matches.filter(Boolean), year ? Number(year) : null);
+// Pick between the matches of several strict guesses ("Fright Night" vs "House on Haunted Hill").
+// With `last`, for hosted uploads, the last part that matched wins: the film comes after the
+// show's name, and that name can be an older film itself (TMDB has a "Fright Night" from 1947).
+export function bestStrictMatch(matches, year = null, { last = false } = {}) {
+  const known = year ? Number(year) : null;
+  if (last) return matches.filter(movie => movie && closest([movie], known)).at(-1) ?? null;
+  return closest(matches.filter(Boolean), known);
 }
 
 export function cleanMovieTitle(title) {
@@ -110,7 +135,7 @@ export function cleanMovieTitle(title) {
     .trim();
 }
 
-export function selectMovieMatch(results, title, year = null, { strict = false } = {}) {
+export function selectMovieMatch(results, title, year = null, { strict = false, oldest = false } = {}) {
   if (!results?.length) return null;
   const known = year ? Number(year) : null;
   const searchTitle = cleanMovieTitle(title).toLowerCase();
@@ -119,7 +144,7 @@ export function selectMovieMatch(results, title, year = null, { strict = false }
   const wholeWords = (shorter, longer) => ` ${longer} `.includes(` ${shorter} `);
 
   const exact = titled.filter(candidate => candidate.title === searchTitle).map(c => c.movie);
-  if (exact.length) return closest(exact, known);
+  if (exact.length) return closest(exact, known, oldest);
 
   // A short word inside an unrelated title is not a useful match. Require
   // whole words and at least three quarters of the longer title.
@@ -127,7 +152,7 @@ export function selectMovieMatch(results, title, year = null, { strict = false }
     const [shorter, longer] = [searchTitle, candidate.title].sort((a, b) => a.length - b.length);
     return shorter.length >= 4 && shorter.length / longer.length >= 0.75 && wholeWords(shorter, longer);
   }).map(c => c.movie);
-  if (close.length) return closest(close, known);
+  if (close.length) return closest(close, known, oldest);
 
   // TMDB's top result still counts when one title contains the other as whole words
   // ("The Pawnshop" for "Charlie Chaplin's The Pawnshop"); an unrelated first result does not.

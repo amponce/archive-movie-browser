@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, bestStrictMatch, candidateQueries } from './movieMatching.js';
+import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, hasUnreliableYear, bestStrictMatch, candidateQueries } from './movieMatching.js';
 
 const movie = (id, title, year = '1959') => ({ id, title, release_date: `${year}-01-01`, poster_path: `/${id}.jpg` });
 
@@ -173,4 +173,71 @@ test("an upload's short title inside an obscure film's longer title is not a mat
   // And the other direction, the film's title inside a longer upload title, is unchanged
   const pawnshop = { id: 3, title: 'The Pawnshop', poster_path: '/p.jpg', vote_count: 2 };
   assert.equal(selectMovieMatch([pawnshop], "Charlie Chaplin's The Pawnshop"), pawnshop);
+});
+
+test('hasUnreliableYear flags hosted-movie and episode uploads while keeping real film years', () => {
+  for (const title of [
+    'Fright Night: House on Haunted Hill (2016)',
+    'Terror TV - Episode 202 - House on Haunted Hill (2017)',
+    'Tales of Terror Episode 13: House On Haunted Hill (2024)',
+    'CREATURE FEATURE: House On Haunted Hill',
+    'Fright Night (Host: Bob): House on Haunted Hill (2016)',
+    'Beware Theater presents House On Haunted Hill (2018)',
+    'Late Night Theatre: Carnival of Souls (2019)',
+    'Horror Vault Ep. 4 - Nosferatu (2022)',
+    'Horror Vault Ep - Nosferatu (2022)',
+    'Horror_Show_Ep_4_Nosferatu (2022)',
+    'Fright Night (Ep 3) - House on Haunted Hill (2020)',
+    'EP12: House on Haunted Hill (2024)',
+    'Spooky Show Season 2 - Night of the Living Dead (2021)',
+    'Spooky Show S02E05 - Night of the Living Dead (2021)',
+  ]) assert.equal(hasUnreliableYear(title), true, title);
+
+  for (const title of [
+    'The Mysterious Rider AKA Mark of the Avenger (1938)',
+    '2001: A Space Odyssey (1968)',
+    'Open Season (2023)',
+    'Compliments of the Season (1930)',
+    'CTCN0030: Nosferatu (1922)',
+    'The Intruder 1962: William Shatner [1:23:06] 720p Blu Ray',
+    'The Stranger: 1946 Film-Noir [1:34:04] Orson Welles, E.G. Robinson',
+    'Specter of the Rose (1946) Dir: Ben Hecht, Michael Chekhov - Film Noir',
+    'Scarlet Street (Dir: Fritz Lang) (1945)',
+    '300: Rise of an Empire (2014)',
+    '3:10 to Yuma (1957)',
+    'Deep Water (2022)',
+    '1984',
+    '',
+  ]) assert.equal(hasUnreliableYear(title), false, title);
+});
+
+test('with `oldest`, the year only rules out later films and the oldest of the rest wins', () => {
+  const houses = [movie(1, 'House On Haunted Hill', '2024'), movie(2, 'House on Haunted Hill', '1999'), movie(3, 'House on Haunted Hill', '1959')];
+  const options = { strict: true, oldest: true };
+  assert.equal(selectMovieMatch(houses, 'House on Haunted Hill', 2017, { strict: true }).id, 2);
+  assert.equal(selectMovieMatch(houses, 'House on Haunted Hill', 2017, options).id, 3);
+  assert.equal(selectMovieMatch(houses, 'The House on Haunted Hill', 2024, options).id, 3); // close, not exact
+  assert.equal(selectMovieMatch(houses, 'House on Haunted Hill', null, options).id, 3);
+
+  const quatermass = [movie(4, 'Quatermass and the Pit', '1967')];
+  assert.equal(selectMovieMatch(quatermass, 'Quatermass and the Pit', 1958, options), null);
+});
+
+test('with `last`, the film after the show name wins even when the show name is an older film', () => {
+  const frightNight = movie(1, 'Fright Night', '1947'), house = movie(2, 'House on Haunted Hill', '1959');
+  assert.equal(bestStrictMatch([frightNight, house], 2016).id, 2); // closest to the year
+  assert.equal(bestStrictMatch([frightNight, house]).id, 1); // oldest
+  assert.equal(bestStrictMatch([frightNight, house], 2016, { last: true }).id, 2);
+  assert.equal(bestStrictMatch([frightNight, null], 2016, { last: true }).id, 1); // the last part that matched
+  assert.equal(bestStrictMatch([frightNight, house], 1950, { last: true }).id, 1); // a later film is still ruled out
+  assert.equal(bestStrictMatch([null, house], 1950, { last: true }), null);
+});
+
+test('titleCandidates does not guess that a bare episode or season number is a film', () => {
+  assert.deepEqual(queries('Quatermass and the Pit - Episode 3'), ['Quatermass and the Pit Episode 3', 'Quatermass and the Pit (strict)']);
+  assert.deepEqual(queries('Quatermass and the Pit - Episode One'), ['Quatermass and the Pit Episode One', 'Quatermass and the Pit (strict)']);
+  assert.deepEqual(queries('One Step Beyond - Season 1 (1959)'), ['One Step Beyond Season 1', 'One Step Beyond (strict)']);
+  assert.deepEqual(queries('Doctor Who - The Celestial Toymaker: Episode 4 - The Final Test'),
+    ['Doctor Who The Celestial Toymaker Episode 4 The Final Test', 'Doctor Who (strict)', 'The Celestial Toymaker (strict)'], 'no extra part is searched');
+  assert.deepEqual(queries('Episode 50 (2011)'), ['Episode 50'], 'the whole title is still searched');
 });

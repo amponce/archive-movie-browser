@@ -1,13 +1,13 @@
 // TMDB API Service for movie poster matching
 // Get your API key at: https://www.themoviedb.org/settings/api
-import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, bestStrictMatch } from './movieMatching.js';
+import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, hasUnreliableYear, bestStrictMatch } from './movieMatching.js';
 import { indexedMatch } from './posterIndex.js';
 
 const TMDB_API_BASE = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p';
 const CACHE_STORAGE_KEY = 'tmdb-poster-cache';
 export const MAX_CACHE_ENTRIES = 2000;
-export const CACHE_VERSION = 4; // bump when matching changes, so cached misses from the old logic are dropped
+export const CACHE_VERSION = 5; // bump when matching changes, so cached misses from the old logic are dropped
 
 // Poster sizes: w92, w154, w185, w342, w500, w780, original
 export const POSTER_SIZES = {
@@ -229,6 +229,7 @@ class TMDBService {
       // requests, and only on a miss). The year is not sent: Archive.org years are often
       // the upload year, so same-titled films are told apart by the closest year instead.
   const filmYear = filmYearFromTitle(title) ?? year;
+  const hosted = hasUnreliableYear(title); // the year is an episode's: it only rules out later films
 let bestMatch = null;
 
 const guesses = [];
@@ -246,7 +247,7 @@ for (const candidate of titleCandidates(title)) {
     data.results,
     candidate.query,
     filmYear,
-    { strict: candidate.strict }
+    { strict: candidate.strict, oldest: candidate.strict && hosted }
   );
 
   if (match && !candidate.strict) {
@@ -257,7 +258,7 @@ for (const candidate of titleCandidates(title)) {
   guesses.push(match);
 }
 
-bestMatch = bestMatch || bestStrictMatch(guesses, filmYear);
+bestMatch = bestMatch || bestStrictMatch(guesses, filmYear, { last: hosted });
 
       const result = bestMatch ? {
         id: bestMatch.id,
