@@ -229,7 +229,7 @@ class TMDBService {
       // requests, and only on a miss). The year is not sent: Archive.org years are often
       // the upload year, so same-titled films are told apart by the closest year instead.
   const filmYear = filmYearFromTitle(title) ?? year;
-  const strictYear = hasUnreliableYear(title) ? null : filmYear;
+  const hosted = hasUnreliableYear(title); // the year is an episode's: it only rules out later films
 let bestMatch = null;
 
 const guesses = [];
@@ -246,8 +246,8 @@ for (const candidate of titleCandidates(title)) {
   const match = selectMovieMatch(
     data.results,
     candidate.query,
-    candidate.strict ? strictYear : filmYear,
-    { strict: candidate.strict }
+    filmYear,
+    { strict: candidate.strict, oldest: candidate.strict && hosted }
   );
 
   if (match && !candidate.strict) {
@@ -258,7 +258,7 @@ for (const candidate of titleCandidates(title)) {
   guesses.push(match);
 }
 
-bestMatch = bestMatch || bestStrictMatch(guesses, strictYear);
+bestMatch = bestMatch || bestStrictMatch(guesses, filmYear, { last: hosted });
 
       const result = bestMatch ? {
         id: bestMatch.id,
