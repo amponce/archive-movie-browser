@@ -10,8 +10,20 @@ const GENERIC = /^(unrated|trailer|version|episode|complete|original|classic|mov
 // A bare number followed by a colon is left alone: that is how real titles are
 // written ("2001: A Space Odyssey"), while catalogue numbers use " - " or ".".
 const CATALOGUE_PREFIX = /^(?:0\d+\.\s+|[A-Z]\s+\d+\s+|[A-Z]+\d+(?:\s*(?:-|:|\|)\s*|\s+)|\d+\s*(?:-|\|)\s*|\d+\s+(?=[A-Z][A-Z\s]+\s-\s))/;
+// Hosted-movie and episode uploads carry the episode's air or upload year, not the film's.
+const EPISODE_MARKER = /\b(?:episode|presents|theat(?:re|er)|ep\.?\s*\d+|season\s+\d+|s\d+\s*e\d+)\b|\bep\.?\s*(?:-|:|\|)/i;
 
 const releaseYear = movie => Number(movie.release_date?.slice(0, 4)) || null;
+
+// True when a title looks like a hosted-movie or episode upload whose year belongs to the
+// episode rather than the film inside it. Numeric-prefix titles like "2001: A Space Odyssey"
+// stay reliable.
+export function hasUnreliableYear(title) {
+  const raw = String(title || '').replace(/_/g, ' ').trim();
+  if (EPISODE_MARKER.test(raw)) return true;
+  const base = raw.replace(CATALOGUE_PREFIX, '').replace(/[([][^)\]]*[)\]]/g, ' ').trim();
+  return !/^\d+:\s+/.test(base) && /:\s+/.test(base);
+}
 
 // The year written in a title is the film's; Archive.org's year field is often the upload year.
 export function filmYearFromTitle(title) {

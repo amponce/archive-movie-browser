@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, bestStrictMatch, candidateQueries } from './movieMatching.js';
+import { cleanMovieTitle, selectMovieMatch, titleCandidates, filmYearFromTitle, hasUnreliableYear, bestStrictMatch, candidateQueries } from './movieMatching.js';
 
 const movie = (id, title, year = '1959') => ({ id, title, release_date: `${year}-01-01`, poster_path: `/${id}.jpg` });
 
@@ -173,4 +173,65 @@ test("an upload's short title inside an obscure film's longer title is not a mat
   // And the other direction, the film's title inside a longer upload title, is unchanged
   const pawnshop = { id: 3, title: 'The Pawnshop', poster_path: '/p.jpg', vote_count: 2 };
   assert.equal(selectMovieMatch([pawnshop], "Charlie Chaplin's The Pawnshop"), pawnshop);
+});
+
+test('hasUnreliableYear flags hosted-movie and episode uploads while keeping real film years', () => {
+  for (const title of [
+    'Fright Night: House on Haunted Hill (2016)',
+    'Terror TV - Episode 202 - House on Haunted Hill (2017)',
+    'Tales of Terror Episode 13: House On Haunted Hill (2024)',
+    'CREATURE FEATURE: House On Haunted Hill',
+    'Beware Theater presents House On Haunted Hill (2018)',
+    'Late Night Theatre: Carnival of Souls (2019)',
+    'Horror Vault Ep. 4 - Nosferatu (2022)',
+    'Horror Vault Ep - Nosferatu (2022)',
+    'Horror_Show_Ep_4_Nosferatu (2022)',
+    'Fright Night (Ep 3) - House on Haunted Hill (2020)',
+    'EP12: House on Haunted Hill (2024)',
+    'Spooky Show Season 2 - Night of the Living Dead (2021)',
+    'Spooky Show S02E05 - Night of the Living Dead (2021)',
+  ]) assert.equal(hasUnreliableYear(title), true, title);
+
+  for (const title of [
+    'The Mysterious Rider AKA Mark of the Avenger (1938)',
+    '2001: A Space Odyssey (1968)',
+    'Open Season (2023)',
+    'Compliments of the Season (1930)',
+    'CTCN0030: Nosferatu (1922)',
+    '3:10 to Yuma (1957)',
+    'Deep Water (2022)',
+    '1984',
+    '',
+  ]) assert.equal(hasUnreliableYear(title), false, title);
+});
+
+test('hosted-movie titles ignore the episode year so the oldest film wins over a recent show match', () => {
+  const catalog = {
+    'fright night': [movie(1, 'Fright Night', '2016')],
+    'house on haunted hill': [
+      movie(2, 'House On Haunted Hill', '2024'),
+      movie(3, 'House on Haunted Hill', '1999'),
+      movie(4, 'House on Haunted Hill', '1959'),
+    ],
+    'the mysterious rider': [
+      movie(10, 'The Mysterious Rider', '1921'),
+      movie(11, 'The Mysterious Rider', '1927'),
+      movie(12, 'The Mysterious Rider', '1933'),
+      movie(13, 'The Mysterious Rider', '1938'),
+      movie(14, 'The Mysterious Rider', '1942'),
+    ],
+  };
+  const match = (title, metadataYear = null) => {
+    const filmYear = filmYearFromTitle(title) ?? metadataYear;
+    const strictYear = hasUnreliableYear(title) ? null : filmYear;
+    const guesses = titleCandidates(title)
+      .filter(c => c.strict)
+      .map(c => selectMovieMatch(catalog[c.query.toLowerCase()] || [], c.query, strictYear, { strict: true }));
+    return bestStrictMatch(guesses, strictYear);
+  };
+
+  assert.equal(match('Fright Night: House on Haunted Hill (2016)').id, 4);
+  assert.equal(match('Terror TV - Episode 202 - House on Haunted Hill (2017)').id, 4);
+  assert.equal(match('Tales of Terror Episode 13: House On Haunted Hill (2024)').id, 4);
+  assert.equal(match('The Mysterious Rider AKA Mark of the Avenger', 1938).id, 13);
 });
